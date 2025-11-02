@@ -1,4 +1,5 @@
 'use client';
+import { nodeTypes } from '@/lib/types';
 import {
   addEdge,
   applyEdgeChanges,
@@ -15,14 +16,36 @@ import {
 import { useCallback, useState } from 'react';
 
 const initialNodes = [
-  { id: 'n1', position: { x: 0, y: 0 }, data: { label: 'Node 1' } },
-  { id: 'n2', position: { x: 0, y: 100 }, data: { label: 'Node 2' } },
+  {
+    id: 'n1',
+    type: 'storyNode',
+    position: { x: -200, y: 0 },
+    data: {
+      id: 'n1',
+      name: 'Story 1',
+      description: 'John Doe is a software engineer',
+    },
+  },
+  {
+    id: 'n2',
+    type: 'storyNode',
+    position: { x: 100, y: 0 },
+    data: {
+      id: 'n2',
+      name: 'Story 2',
+      description: 'Jane Doe is a software engineer',
+    },
+  },
 ];
-const initialEdges = [{ id: 'n1-n2', source: 'n1', target: 'n2' }];
+const initialEdges = [
+  { id: 'n1-n2', source: 'n1', target: 'n2', animated: true },
+];
 
 export const Whiteboard = () => {
   const [nodes, setNodes] = useState<Node[]>(initialNodes);
   const [edges, setEdges] = useState<Edge[]>(initialEdges);
+
+  console.log('rerendering whiteboard');
 
   const onNodesChange = useCallback(
     (changes: NodeChange[]) =>
@@ -43,6 +66,7 @@ export const Whiteboard = () => {
   return (
     <div className='w-full h-full'>
       <ReactFlow
+        nodeTypes={nodeTypes}
         nodes={nodes}
         edges={edges}
         onNodesChange={onNodesChange}
